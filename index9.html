@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Onboarding | Calidad CX</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --orange: #F47721;
+  --orange-light: #FFF1E7;
+  --violet: #7250A3;
+  --violet-light: #F1ECF8;
+  --green: #29966A;
+  --green-light: #E8F5EF;
+  --red: #D9534F;
+  --red-light: #FCEDEC;
+  --yellow: #D99A24;
+  --yellow-light: #FFF5DD;
+  --dark: #292735;
+  --gray: #6F6D79;
+  --light: #F7F6F9;
+  --white: #FFFFFF;
+  --border: #E9E6ED;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(120deg, #F47721, #E66C36 55%, #7250A3);
+  color: white;
+  padding: 65px 8% 75px;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 55px solid rgba(255,255,255,.10);
+  border-radius: 50%;
+  right: -80px;
+  top: -130px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+header h1 {
+  font-size: clamp(30px, 5vw, 49px);
+  line-height: 1.15;
+  margin: 15px 0;
+  max-width: 750px;
+}
+
+header p {
+  max-width: 680px;
+  font-size: 15px;
+  opacity: .95;
+}
+
+.header-tag {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 5%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 20px;
+  transition: .2s;
+}
+
+nav a:hover {
+  background: var(--orange-light);
+  color: var(--orange);
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 25px 70px;
+}
+
+section { margin-bottom: 55px; scroll-margin-top: 90px; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 10px;
+}
+
+.section-number {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--orange-light);
+  color: var(--orange);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.section-intro {
+  color: var(--gray);
+  font-size: 13px;
+  margin: 0 0 23px 51px;
+  max-width: 800px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.grid.four { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 21px;
+  box-shadow: 0 4px 15px rgba(35,25,50,.035);
+}
+
+.card h3 {
+  font-size: 14px;
+  margin: 0 0 9px;
+}
+
+.card p, .card li {
+  color: var(--gray);
+  font-size: 12px;
+}
+
+.card ul {
+  padding-left: 18px;
+  margin: 8px 0 0;
+}
+
+.card li { margin-bottom: 6px; }
+
+.card-icon {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.highlight {
+  border-top: 4px solid var(--orange);
+}
+
+.purple { border-top: 4px solid var(--violet); }
+.green { border-top: 4px solid var(--green); }
+
+.callout {
+  background: var(--violet-light);
+  border-left: 4px solid var(--violet);
+  border-radius: 10px;
+  padding: 17px 20px;
+  font-size: 12px;
+  margin-top: 17px;
+  color: #51416B;
+}
+
+.callout strong { color: var(--violet); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--orange);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--gray);
+}
+
+.timeline {
+  position: relative;
+  margin: 25px 0;
+  padding-left: 30px;
+  border-left: 3px solid #E8DFF2;
+}
+
+.timeline-item {
+  position: relative;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 17px 20px;
+  margin-bottom: 15px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 22px;
+  width: 13px;
+  height: 13px;
+  background: var(--orange);
+  border: 4px solid var(--light);
+  border-radius: 50%;
+}
+
+.timeline-item strong {
+  font-size: 13px;
+  color: var(--violet);
+}
+
+.timeline-item p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  margin: 3px 3px 3px 0;
+}
+
+.pill.green { background: var(--green-light); color: var(--green); border: 0; }
+.pill.yellow { background: var(--yellow-light); color: #9A6B13; border: 0; }
+.pill.red { background: var(--red-light); color: var(--red); border: 0; }
+.pill.violet { background: var(--violet-light); color: var(--violet); border: 0; }
+.pill.orange { background: var(--orange-light); color: var(--orange); border: 0; }
+
+.threshold {
+  background: var(--dark);
+  color: white;
+  border-radius: 17px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.threshold strong {
+  font-size: 36px;
+  color: #FFB36D;
+}
+
+.threshold p {
+  font-size: 12px;
+  color: #E0DDE8;
+  margin: 3px 0;
+}
+
+.threshold .threshold-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  vertical-align: top;
+}
+
+th {
+  background: #F5F1F9;
+  color: var(--violet);
+  font-weight: 700;
+}
+
+td { color: var(--gray); }
+td strong { color: var(--dark); }
+
+.accordion {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.accordion summary {
+  padding: 16px 19px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion summary::after {
+  content: "+";
+  color: var(--orange);
+  font-size: 20px;
+}
+
+.accordion[open] summary::after { content: "−"; }
+
+.accordion-content {
+  padding: 0 19px 17px;
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.accordion-content ul { padding-left: 19px; }
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.check {
+  background: white;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--gray);
+}
+
+.check b { color: var(--dark); }
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+footer strong { color: #FFAA68; }
+footer p { font-size: 11px; color: #C8C4D1; }
+
+@media(max-width: 800px) {
+  .grid, .grid.two, .grid.four { grid-template-columns: repeat(2,1fr); }
+  .stats { grid-template-columns: repeat(2,1fr); }
+  nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+  nav a { white-space: nowrap; }
+}
+
+@media(max-width: 520px) {
+  header { padding: 45px 7%; }
+  .container { padding: 25px 16px 50px; }
+  .grid, .grid.two, .grid.four, .checklist { grid-template-columns: 1fr; }
+  .threshold { align-items: flex-start; flex-direction: column; }
+  h2 { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Calidad CX · Medifé</div>
+  <h1>Protocolo de Seguimiento, Auditoría y Reportabilidad de Onboarding</h1>
+  <p>Un marco de trabajo común para garantizar la trazabilidad de la capacitación, evaluar la evolución de cada colaborador y acompañar su transición a la operación.</p>
+  <span class="header-tag">Guía rápida de consulta · Medifé + APEX</span>
+</header>
+
+<nav>
+  <a href="#principios">Principios</a>
+  <a href="#planificacion">Planificación</a>
+  <a href="#evaluaciones">Evaluaciones</a>
+  <a href="#roleplays">Roleplays</a>
+  <a href="#perfiles">Perfiles</a>
+  <a href="#encuestas">Encuestas</a>
+  <a href="#ojt">OJT</a>
+  <a href="#reportes">Entregas</a>
+</nav>
+
+<main class="container">
+
+<section id="principios">
+  <div class="section-title">
+    <div class="section-number">01</div>
+    <h2>Principios rectores</h2>
+  </div>
+  <p class="section-intro">Toda la información reportada debe permitir reconstruir el recorrido de cada colaborador y respaldar las conclusiones con evidencia concreta.</p>
+
+  <div class="grid">
+    <div class="card highlight">
+      <div class="card-icon">📋</div>
+      <h3>Trazabilidad y evidencia</h3>
+      <p>Cada hito debe contar con registros nominales, notas, matrices de observación y evidencia concreta. No se aceptan declaraciones genéricas.</p>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🔎</div>
+      <h3>Consistencia cruzada</h3>
+      <p>La información debe ser coherente entre diagnóstico de aula, evaluaciones, roleplays, escuchas OJT y perfil final de egreso.</p>
+    </div>
+    <div class="card green">
+      <div class="card-icon">🎯</div>
+      <h3>Seguimiento individual</h3>
+      <p>Los resultados y las oportunidades de mejora deben identificarse por colaborador, sin compensar notas individuales con promedios grupales.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:28px 0 12px;">Semáforo de cumplimiento de los informes</h3>
+  <div class="grid">
+    <div class="card" style="background:var(--green-light);border:0;">
+      <span class="pill green">CUMPLE</span>
+      <p>Información completa, nominal, con evidencia y planes de acción con trazabilidad de cierre.</p>
+    </div>
+    <div class="card" style="background:var(--yellow-light);border:0;">
+      <span class="pill yellow">CUMPLE PARCIALMENTE</span>
+      <p>Hay registros, pero falta detalle temático, fechas de seguimiento o medición del plan de acción.</p>
+    </div>
+    <div class="card" style="background:var(--red-light);border:0;">
+      <span class="pill red">NO CUMPLE</span>
+      <p>Falta evidencia, se omiten colaboradores o no hay planes de acción ante desvíos críticos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="planificacion">
+  <div class="section-title">
+    <div class="section-number">02</div>
+    <h2>Planificación y Hoja de Ruta Diaria</h2>
+  </div>
+  <p class="section-intro">Antes del inicio y durante toda la capacitación, el proveedor debe mantener actualizada la información de la cohorte.</p>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="card-icon">🗂️</div>
+      <h3>Ficha técnica inicial</h3>
+      <ul>
+        <li>Skill asignado y tipo de capacitación: crecimiento / reposición.</li>
+        <li>Fechas de inicio, fin de aula, inicio de OJT y salida a línea.</li>
+        <li>Horarios, modalidad y trainer responsable.</li>
+        <li>Nómina completa, legajo y correo de cada colaborador.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>Desglose diario de HDR</h3>
+      <ul>
+        <li>Contenido temático específico de cada jornada.</li>
+        <li>Horas de teoría y normativa.</li>
+        <li>Prácticas en entornos de simulación.</li>
+        <li>Roleplays evaluados y evaluaciones formales.</li>
+        <li>Trainer a cargo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Importante:</strong> no utilizar descripciones generales como “Sistemas” o “Repaso”. La HDR debe detallar qué contenido se trabajó y qué actividades se realizaron.
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>Registro de asistencia y puntualidad</h3>
+    <p>El ausentismo debe registrarse diariamente, indicando ausencias, llegadas tarde, motivos y acciones implementadas para recuperar los contenidos pendientes.</p>
+  </div>
+</section>
+
+<section id="evaluaciones">
+  <div class="section-title">
+    <div class="section-number">03</div>
+    <h2>Evaluaciones y gestión de desvíos</h2>
+  </div>
+  <p class="section-intro">La comprensión de los contenidos debe medirse durante el proceso y antes de finalizar la etapa de aula.</p>
+
+  <div class="stats">
+    <div class="stat"><strong>80%</strong><span>Nota mínima de aprobación</span></div>
+    <div class="stat"><strong>100%</strong><span>Registro individual y nominal</span></div>
+    <div class="stat"><strong>Por módulo</strong><span>Evaluación específica</span></div>
+    <div class="stat"><strong>Pre-OJT</strong><span>Ejercicio integrador</span></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card highlight">
+      <h3>Evaluaciones por módulo</h3>
+      <p>Al finalizar cada bloque de contenido se realiza una evaluación específica para medir la comprensión conceptual de ese módulo.</p>
+    </div>
+    <div class="card purple">
+      <h3>Ejercicio integrador</h3>
+      <p>Antes de finalizar el aula, cada agente debe demostrar conocimientos clave para su salida a línea: coberturas, reglas de negocio, derivaciones, validación de identidad y seguridad.</p>
+    </div>
+  </div>
+
+  <div class="threshold">
+    <div>
+      <div class="threshold-label">UMBRAL MÍNIMO DE APROBACIÓN</div>
+      <strong>80%</strong>
+      <p>Aplica a evaluaciones modulares y ejercicio integrador.</p>
+    </div>
+    <div>
+      <div class="threshold-label">CRITERIO INDIVIDUAL</div>
+      <p>Las notas son nominales.</p>
+      <p>No se admiten promedios grupales ni ponderaciones que compensen notas bajas.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>¿Qué sucede cuando un resultado es inferior al 80%?</h3>
+    <p>Debe activarse un circuito de seguimiento obligatorio y documentado:</p>
+    <div class="timeline">
+      <div class="timeline-item"><strong>1. Desvío detectado</strong><p>Identificación puntual del contenido o competencia que no alcanzó el estándar.</p></div>
+      <div class="timeline-item"><strong>2. Acción de refuerzo</strong><p>Instancia de refuerzo sobre las oportunidades de mejora identificadas.</p></div>
+      <div class="timeline-item"><strong>3. Responsable y fecha</strong><p>Registro de quién implementa la acción y cuándo se realiza.</p></div>
+      <div class="timeline-item"><strong>4. Resultado de reevaluación</strong><p>Registro de la nueva instancia y del puntaje obtenido.</p></div>
+      <div class="timeline-item"><strong>5. Estado final</strong><p>Clasificación del resultado y definición del seguimiento necesario.</p></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:25px 0 12px;">Estados finales permitidos</h3>
+  <div class="grid">
+    <div class="card">
+      <span class="pill green">CORREGIDO</span>
+      <p>Alcanza el 80% en la reevaluación formal del módulo.</p>
+    </div>
+    <div class="card">
+      <span class="pill yellow">PARCIALMENTE CORREGIDO</span>
+      <p>Mejora, pero mantiene dudas puntuales que requieren acompañamiento específico en OJT.</p>
+    </div>
+    <div class="card">
+      <span class="pill red">DESVÍO PERSISTENTE</span>
+      <p>No evidencia asimilación. Requiere plan de contingencia formal o evaluación de continuidad antes de la atención real.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Renovación anual:</strong> para el período 2027, el proveedor deberá presentar los ejercicios modulares y el integrador renovados para revisión y aprobación de Calidad CX. No se podrán utilizar materiales de años anteriores sin homologación y conformidad escrita.
+  </div>
+</section>
+
+<section id="roleplays">
+  <div class="section-title">
+    <div class="section-number">04</div>
+    <h2>Roleplays y simulación práctica</h2>
+  </div>
+  <p class="section-intro">Los escenarios deben representar situaciones reales de atención y permitir evaluar el desempeño individual.</p>
+
+  <div class="grid two">
+    <div class="card highlight">
+      <h3>Validación previa obligatoria</h3>
+      <ul>
+        <li>Presentar todos los escenarios a Calidad CX Medifé.</li>
+        <li>Enviar el material con un mínimo de 48 horas hábiles de anticipación.</li>
+        <li>Utilizar únicamente escenarios homologados.</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>Identificación del caso</h3>
+      <ul>
+        <li>Identificador / DNI de la cuenta simulada.</li>
+        <li>Título del escenario.</li>
+        <li>Nivel de complejidad: baja, media o alta.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:25px 0 12px;">Matriz de los 7 ejes CX</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Eje</th><th>¿Qué se evalúa?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Conocimiento de producto / normativa</strong></td><td>Precisión de la información técnica brindada.</td></tr>
+        <tr><td><strong>2. Comunicación y empatía</strong></td><td>Lenguaje positivo, escucha activa, tono y empatía.</td></tr>
+        <tr><td><strong>3. Criterio resolutivo</strong></td><td>Discernimiento, agilidad y toma de decisiones.</td></tr>
+        <tr><td><strong>4. Manejo de objeciones y contención</strong></td><td>Desescalamiento emocional y gestión de situaciones críticas.</td></tr>
+        <tr><td><strong>5. Procesos y herramientas</strong></td><td>Navegación correcta y simultánea en sistemas.</td></tr>
+        <tr><td><strong>6. Modelo de Atención CX</strong></td><td>Identidad y valores de atención de Medifé.</td></tr>
+        <tr><td><strong>7. Autonomía</strong></td><td>Independencia para resolver sin intervención del capacitador.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Registro de desvíos:</strong> ante una calificación “No Cumple” o “Cumple Parcialmente” en Conocimiento de Producto o Modelo de Atención CX, se debe registrar una descripción concreta de lo ocurrido y qué aspecto requiere revisión. No se aceptan observaciones genéricas o subjetivas.
+  </div>
+</section>
+
+<section id="perfiles">
+  <div class="section-title">
+    <div class="section-number">05</div>
+    <h2>Seguimiento de perfiles por hitos</h2>
+  </div>
+  <p class="section-intro">La evolución de cada colaborador se registra en tres momentos del proceso, utilizando rúbricas estandarizadas y comportamientos observables.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="pill orange">HITO 1 · DÍA 7</span>
+      <strong style="display:block;margin-top:7px;">Línea base de adaptación</strong>
+      <p>Asimilación de conceptos iniciales, destreza digital, receptividad al feedback, puntualidad, compromiso y predisposición al aprendizaje.</p>
+      <p><b>Objetivo:</b> detectar desajustes tempranos y activar correcciones.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill violet">HITO 2 · DÍA 15</span>
+      <strong style="display:block;margin-top:7px;">Punto de quiebre teórico-práctico</strong>
+      <p>Integración de teoría y práctica. Se observa la respuesta al asociado mientras navega y registra la gestión en los sistemas.</p>
+      <p><b>Objetivo:</b> identificar dificultades de aplicación, incluso cuando el rendimiento teórico es bueno.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill green">HITO 3 · PRE-OJT</span>
+      <strong style="display:block;margin-top:7px;">Diagnóstico de egreso y autonomía</strong>
+      <p>Consolidación de la independencia del agente y proyección del soporte que necesitará en su ingreso a la operación.</p>
+      <p><b>Objetivo:</b> establecer el nivel de asistencia requerido y el semáforo de riesgo operativo.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:25px 0 12px;">Dimensiones de observación</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimensión</th><th>Escala de observación</th><th>Evidencia requerida</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Velocidad de asimilación</strong></td><td>Rápida / Promedio / Dificultad marcada</td><td>Conceptos que comprende, práctica y necesidad de explicaciones alternativas.</td></tr>
+        <tr><td><strong>Dinámica interpersonal</strong></td><td>Colaborativo / Individualista / Conflictivo o disruptivo</td><td>Impacto concreto en la dinámica grupal.</td></tr>
+        <tr><td><strong>Fluidez en herramientas</strong></td><td>Fluida / Intermedia / Fricción</td><td>Sistemas y fuentes en los que muestra soltura o dificultad.</td></tr>
+        <tr><td><strong>Receptividad al feedback</strong></td><td>Receptivo / Pasivo / Reactivo</td><td>Situación de devolución y conducta observada.</td></tr>
+        <tr><td><strong>Autonomía operativa</strong></td><td>Autónomo / Guiado / Dependiente</td><td>Caso práctico que evidencie su independencia.</td></tr>
+        <tr><td><strong>Asistencia requerida en OJT</strong></td><td>Bajo / Medio / Alto (crítico)</td><td>Proyección del acompañamiento necesario.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Criterio clave:</strong> toda observación debe estar justificada con evidencia conductual registrada durante las clases. El nivel de asistencia para OJT debe reflejar el soporte proyectado, no una apreciación subjetiva.
+  </div>
+</section>
+
+<section id="encuestas">
+  <div class="section-title">
+    <div class="section-number">06</div>
+    <h2>Encuestas de aprendizaje y transferencia</h2>
+  </div>
+  <p class="section-intro">El nuevo esquema reemplaza la encuesta general de fin de curso y permite recoger información en diferentes momentos del recorrido.</p>
+
+  <details class="accordion" open>
+    <summary>A. Micro-pulsos de comprensión · Por módulo</summary>
+    <div class="accordion-content">
+      <p>Al finalizar cada módulo se consulta sobre:</p>
+      <ul>
+        <li><b>Claridad:</b> claridad de explicaciones y materiales (escala 1 a 5).</li>
+        <li><b>Ejercitación:</b> suficiencia de las prácticas realizadas.</li>
+        <li><b>Refuerzo:</b> contenidos que requieren mayor profundización.</li>
+        <li><b>Seguridad:</b> nivel de confianza para aplicar lo aprendido: alta, en desarrollo o a reforzar.</li>
+      </ul>
+      <p>Si la claridad obtiene una calificación inferior a 3, se consulta qué concepto o proceso debería repasarse con otra dinámica.</p>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>B. Encuesta de cierre de aula</summary>
+    <div class="accordion-content">
+      <p>Permite evaluar la experiencia formativa en cinco dimensiones:</p>
+      <ul>
+        <li>Familiarización con sistemas y entornos de simulación.</li>
+        <li>Desarrollo de habilidades de comunicación.</li>
+        <li>Conocimiento de productos y coberturas.</li>
+        <li>Distribución del tiempo formativo.</li>
+        <li>Foco de acompañamiento esperado durante el OJT.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>C. Test de realidad operativa · Cierre de OJT</summary>
+    <div class="accordion-content">
+      <p>Se realiza obligatoriamente al finalizar la segunda semana de atención en vivo.</p>
+      <ul>
+        <li>Coherencia entre capacitación y situaciones reales.</li>
+        <li>Consistencia de criterios entre aula, tutores y supervisores.</li>
+        <li>Motivos más frecuentes de consulta al tutor.</li>
+        <li>Consultas y situaciones frecuentes no abordadas en aula.</li>
+        <li>Contenidos a los que se sumarían dos días de capacitación.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>D. Encuestas a los 60 y 90 días · Auditoría cruzada</summary>
+    <div class="accordion-content">
+      <p><b>Al agente:</b> utilidad de la capacitación inicial, oportunidades de formación continua y recomendaciones de mejora.</p>
+      <p><b>Al supervisor / Team Leader:</b> evolución de autonomía, necesidades de refuerzo y calidad de la formación para la integración al puesto.</p>
+    </div>
+  </details>
+</section>
+
+<section id="ojt">
+  <div class="section-title">
+    <div class="section-number">07</div>
+    <h2>Monitoreo durante OJT / Nesting</h2>
+  </div>
+  <p class="section-intro">Durante las dos primeras semanas de atención real, el proveedor debe garantizar acompañamiento y reportabilidad operativa.</p>
+
+  <div class="grid">
+    <div class="card highlight">
+      <div class="card-icon">🎧</div>
+      <h3>Muestreo de calidad</h3>
+      <p>Mínimo de <b>3 interacciones completas auditadas por colaborador</b> durante las primeras dos semanas de atención real.</p>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🌡️</div>
+      <h3>Evaluación en piso</h3>
+      <p>Monitoreo de los 7 ejes formativos mediante mapa de calor: Cumple / Intermedio / No Cumple.</p>
+    </div>
+    <div class="card green">
+      <div class="card-icon">📝</div>
+      <h3>Registro de desvíos</h3>
+      <p>Documentar situación observada, impacto en cliente o proceso, feedback brindado y evolución en la siguiente llamada.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Top 5 dudas recurrentes:</strong> se debe consolidar el registro de las temáticas por las que los nuevos colaboradores consultan a monitores y supervisores, para retroalimentar la HDR.
+  </div>
+</section>
+
+<section id="reportes">
+  <div class="section-title">
+    <div class="section-number">08</div>
+    <h2>Reportabilidad y cronograma de entregas</h2>
+  </div>
+  <p class="section-intro">Cada entrega tiene un momento definido y debe contener la información necesaria para validar el avance de la cohorte.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="pill orange">DÍA PREVIO AL INICIO</span>
+      <strong style="display:block;margin-top:6px;">Nómina, trainer y ficha técnica de aula</strong>
+      <p>Información inicial de la capacitación y datos completos de los colaboradores.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill violet">DIARIO EN AULA</span>
+      <strong style="display:block;margin-top:6px;">HDR, ausentismo y notas</strong>
+      <p>Actualización de actividades, asistencia, evaluaciones y resultados.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill orange">DÍA 7 Y DÍA 15</span>
+      <strong style="display:block;margin-top:6px;">Cierre de hitos 1 y 2</strong>
+      <p>Registro cualitativo de perfil mediante rúbricas estandarizadas.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill green">48 HS PRE-LÍNEA</span>
+      <strong style="display:block;margin-top:6px;">Ficha de egreso y semáforo de riesgo</strong>
+      <p>Diagnóstico de autonomía y proyección de soporte (Hito 3).</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill violet">FIN DE SEMANA 2 OJT</span>
+      <strong style="display:block;margin-top:6px;">Reporte consolidado de OJT</strong>
+      <p>Resultados de las tres escuchas mínimas por colaborador.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill orange">DÍAS 60 Y 90</span>
+      <strong style="display:block;margin-top:6px;">Encuesta cruzada y rotación</strong>
+      <p>Resultados de encuestas al agente y Team Leader, junto con información de permanencia.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:25px 0 12px;">Seguimiento de permanencia y motivos de desvinculación</h3>
+  <p style="font-size:12px;color:var(--gray);">Se reportará la permanencia a 30, 60 y 90 días, clasificando cada baja según las siguientes categorías:</p>
+
+  <div class="grid two">
+    <div class="card"><h3>📘 Brecha de aprendizaje</h3><p>No cumplimiento de metas de calidad o productividad luego de agotar refuerzos y acompañamiento.</p></div>
+    <div class="card"><h3>🤝 Adaptación al puesto</h3><p>Dificultades de adaptación al modelo de atención, demanda o dinámica diaria.</p></div>
+    <div class="card"><h3>📅 Ausentismo</h3><p>Inasistencias reiteradas o desvíos graves de presencialidad y puntualidad.</p></div>
+    <div class="card"><h3>👤 Decisión personal</h3><p>Renuncia voluntaria por motivos particulares ajenos a las tareas y exigencias del servicio.</p></div>
+    <div class="card"><h3>🚀 Oportunidad laboral externa</h3><p>Cambio de empleo comunicado formalmente por el colaborador.</p></div>
+    <div class="card"><h3>🏢 Necesidades operativas</h3><p>Redimensionamiento de dotación o cambios estructurales en la planificación.</p></div>
+    <div class="card"><h3>📝 Otros</h3><p>Cualquier causa no contemplada, con detalle obligatorio del analista responsable.</p></div>
+  </div>
+
+  <div class="callout" style="background:var(--red-light);border-color:var(--red);color:#81403D;">
+    <strong style="color:var(--red);">Control de consistencia:</strong> los reportes con inconsistencias lógicas —por ejemplo, colaboradores aprobados sin evaluaciones cargadas o notas de roleplay incongruentes con el perfil de riesgo— serán devueltos con estado <b>NO CUMPLE</b> hasta su rectificación.
+  </div>
+</section>
+
+<section id="control">
+  <div class="section-title">
+    <div class="section-number">09</div>
+    <h2>Checklist de control</h2>
+  </div>
+  <p class="section-intro">Puntos clave para verificar que el proceso cuente con la información y los respaldos requeridos.</p>
+
+  <div class="checklist">
+    <div class="check">☐ <b>Planificación:</b> ficha técnica y nómina completas.</div>
+    <div class="check">☐ <b>HDR:</b> actualización diaria y detalle temático.</div>
+    <div class="check">☐ <b>Asistencia:</b> ausentismo y recuperación registrados.</div>
+    <div class="check">☐ <b>Evaluaciones:</b> notas individuales y nominales.</div>
+    <div class="check">☐ <b>Desvíos:</b> refuerzo, responsable, fecha y reevaluación.</div>
+    <div class="check">☐ <b>Roleplays:</b> escenarios validados previamente.</div>
+    <div class="check">☐ <b>Perfiles:</b> hitos 7, 15 y pre-OJT documentados.</div>
+    <div class="check">☐ <b>Encuestas:</b> instancias correspondientes realizadas.</div>
+    <div class="check">☐ <b>OJT:</b> tres escuchas por agente como mínimo.</div>
+    <div class="check">☐ <b>Rotación:</b> permanencia y motivos tipificados.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>CALIDAD CX · MEDIFÉ</strong>
+  <p>Protocolo de Seguimiento, Auditoría y Reportabilidad de Onboarding</p>
+  <p>Un proceso trazable, una evaluación individual y una mejora continua.</p>
+</footer>
+
+</body>
+</html>
